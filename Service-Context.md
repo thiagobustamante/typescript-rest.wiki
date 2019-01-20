@@ -9,9 +9,9 @@ Property | Type | Description
 -------- | ---- | -----------
 request | express.Request | The request object 
 response | express.Response | The response object 
+next | express.NextFunction | The next function. It can be used to delegate to the next middleware registered for the processing of the current request. 
 language | string | The resolved language to be used to handle the current request.  
 accept | string | The preferred media type to be used to respond the current request. 
-next | express.NextFunction | The next function. It can be used to delegate to the next middleware registered for the processing of the current request. 
 
 
 See [Types and languages](./Types-and-Languages) to know how the language and accept fields are calculated.
