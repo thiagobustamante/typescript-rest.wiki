@@ -6,36 +6,20 @@ You can inform any property accepted by [bodyParser](https://www.npmjs.com/packa
 
 For example:
 ```typescript
-import {HttpError} from "typescript-rest";
-
-import {Errors} from "typescript-rest";
-
 @Path("async")
 class TestService {
    @POST
    @Path("test1")
    @BodyOptions({limit:'100kb'})
    testPost(myData) {
-      return new Promise<MyClass>(function(resolve, reject){
          //...
-         throw new Errors.NotImplementedError("This operation is not available yet");
-      });
    }
 
    @GET
    @Path("test2")
    @BodyOptions({extended:false})
    testPost2(@FormParam("field1")myParam) {
-      return new Promise<MyClass>(function(resolve, reject){
          //...
-         reject(new Errors.NotImplementedError("This operation is not available yet"));
-      });
-   }
-
-   @GET
-   @Path("test3")
-   testGet3() {
-      throw new Errors.NotImplementedError("This operation is not available yet");
    }
 }
 ```
