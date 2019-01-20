@@ -9,7 +9,7 @@
     - [Registering Services](./Server#registering-services)
   - [@Path Decorator](./@Path-Decorator)
     - [Path Parameters](./@Path-Decorator#path-parameters)
-  - [@Security Decorator](#security-decorator)
+  - [@Security Decorator](./@Security-Decorator)
   - [Http Methods](#http-methods)
   - [Parameters](#parameters)
   - [Service Context](#service-context)
