@@ -2,7 +2,7 @@ This library allows you to use ES7 decorators to configure your services using `
 
 **Table of Contents** 
 
-- [Complete Guide](#complete-guide)
+- [Documentation](./Documentation)
   - [Server](#server)
     - [Registering Services](#registering-services)
   - [@Path Decorator](#path-decorator)
