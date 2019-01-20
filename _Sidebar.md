@@ -31,7 +31,7 @@
     - [Asynchronous services](./Service-Return#asynchronous-services)
   - [@Security Decorator](./@Security-Decorator)
   - [@PreProcessor Decorator](@PreProcessor-Decorator)
-  - [Errors](#errors)
+  - [Server Errors](./Server-Errors)
   - [BodyParser Options](#bodyparser-options)
   - [Types and languages](#types-and-languages)
   - [IoC](#ioc)
