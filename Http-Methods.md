@@ -5,13 +5,16 @@ to a Path route to specify the endpoint at which requests can be made.
 
 The following decorators can be used:
 
-  - @GET 
-  - @POST
-  - @PUT
-  - @PATCH
-  - @DELETE
-  - @OPTIONS
-  - @HEAD
+Decorator | Description
+--------- | -----------
+@Get | For HTTP GET operation 
+@Post | For HTTP POST operation 
+@Put | For HTTP PUT operation 
+@Patch | For HTTP PATCH operation 
+@Delete | For HTTP DELETE operation 
+@Options | For HTTP OPTIONS operation 
+@Head | For HTTP HEAD operation 
+
 
 Some examples:
 
