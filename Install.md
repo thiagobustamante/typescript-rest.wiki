@@ -1,4 +1,4 @@
-## Installation
+## Install
 
 This library only works with ```typescript```. Ensure it is installed:
 
