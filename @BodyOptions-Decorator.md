@@ -1,6 +1,6 @@
-### BodyParser Options
+### @BodyOptions Decorator
 
-If you need to inform any options to the body parser, you can use the @BodyOptions decorator.
+If you need to inform any options to the body parser, you can use the ```@BodyOptions``` decorator.
 
 You can inform any property accepted by [bodyParser](https://www.npmjs.com/package/body-parser)
 
