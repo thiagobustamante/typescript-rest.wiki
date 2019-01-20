@@ -41,3 +41,4 @@
   - [Swagger Documentation](./Swagger)
 
 #### [Previous Versions](./Previous-Versions)
+  - [Upgrade Instructions](./Upgrade-Instructions)
