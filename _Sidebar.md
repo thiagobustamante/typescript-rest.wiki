@@ -35,7 +35,7 @@
   - [@Security Decorator](./@Security-Decorator)
   - [@PreProcessor Decorator](@PreProcessor-Decorator)
   - [Server Errors](./Server-Errors)
-  - [BodyParser Options](./BodyParser-Options)
+  - [@BodyOptions Decorator](./@BodyOptions-Decorator)
   - [IoC](./IoC)
   - [Inheritance and Abstract Services](./Inheritance-and-Abstract-Services)    
   - [Swagger Documentation](./Swagger)
