@@ -12,14 +12,14 @@ class TestService {
    @Path("test1")
    @BodyOptions({limit:'100kb'})
    testPost(myData) {
-         //...
+      //...
    }
 
    @GET
    @Path("test2")
    @BodyOptions({extended:false})
    testPost2(@FormParam("field1")myParam) {
-         //...
+      //...
    }
 }
 ```
