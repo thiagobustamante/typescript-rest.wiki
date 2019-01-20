@@ -37,4 +37,4 @@
   - [Server Errors](./Server-Errors)
   - [BodyParser Options](./BodyParser-Options)
   - [IoC](./IoC)
-  - [Inheritance and abstract services](#inheritance-and-abstract-services)    
+  - [Inheritance and Abstract Services](./Inheritance-and-Abstract-Services)    
