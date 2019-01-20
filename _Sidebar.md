@@ -36,5 +36,5 @@
   - [@PreProcessor Decorator](@PreProcessor-Decorator)
   - [Server Errors](./Server-Errors)
   - [BodyParser Options](./BodyParser-Options)
-  - [IoC](#ioc)
+  - [IoC](./IoC)
   - [Inheritance and abstract services](#inheritance-and-abstract-services)    
