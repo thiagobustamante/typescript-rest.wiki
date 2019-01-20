@@ -7,13 +7,13 @@ The following decorators can be used:
 
 Decorator | Description
 --------- | -----------
-@Get | For HTTP GET operation 
-@Post | For HTTP POST operation 
-@Put | For HTTP PUT operation 
-@Patch | For HTTP PATCH operation 
-@Delete | For HTTP DELETE operation 
-@Options | For HTTP OPTIONS operation 
-@Head | For HTTP HEAD operation 
+@GET | For HTTP GET operation 
+@POST | For HTTP POST operation 
+@PUT | For HTTP PUT operation 
+@PATCH | For HTTP PATCH operation 
+@DELETE | For HTTP DELETE operation 
+@OPTIONS | For HTTP OPTIONS operation 
+@HEAD | For HTTP HEAD operation 
 
 
 Some examples:
