@@ -89,7 +89,7 @@ class TestService {
 ```
 
 
-You can use special types to download files:
+You can also use special return types to handle file downloads:
 
 Type | Description
 ---- | -----------
