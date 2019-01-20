@@ -39,3 +39,5 @@ class TestService {
 - The method ```Server.swagger``` was refactored to receive an ```SwaggerOptions``` object.
 
 - Deprecated ```ForbidenError``` was removed in favor of ```ForbiddenError```.
+
+- The decorator ```@Preprocessor``` was renamed to ```@PreProcessor```.
