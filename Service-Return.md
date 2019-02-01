@@ -1,7 +1,6 @@
 ### Service Return
 
-This library can receive the return of your service method and handle the serialization of the response as long as
-handle the correct content type of your result and the response status codes to be sent.
+This library automatically handle the serialisation of the response of your methods. It takes care of content type headers and status codes to be sent.
 
 When a primitive type is returned by a service method, it is sent as a plain text into the response body.
 
@@ -14,7 +13,7 @@ sayHello(): string {
 
 The response will contains only the String ``` Hello ``` as a plain text 
 
-When an object is returned, it is sent as a json serialized string into the response body.
+When an object is returned, it is sent as a JSON serialised string into the response body.
 
 ```typescript
 @GET
@@ -24,7 +23,7 @@ getPerson(@PathParam("id") id: number): Person {
 }
 ```
 
-The response will contains the person json serialization (ex: ``` {id: 123} ```. The response 
+The response will contains the person JSON serialisation (ex: ``` {id: 123} ```. The response 
 will have a ```application/json``` context type. 
 
 When the method returns nothing, an empty body is sent with a ```204``` status code.
