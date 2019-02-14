@@ -121,6 +121,8 @@ class TestDownload {
 }
 ```
 
+#### NoResponse
+
 If you want to handle by yourself the server response, you can use ```NoResponse``` return value to tell typescript-rest that you don't want that it send any response to the client. Eg:
 
 ```typescript
