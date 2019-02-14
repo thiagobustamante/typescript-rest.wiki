@@ -121,6 +121,23 @@ class TestDownload {
 }
 ```
 
+If you want to handle by yourself the server response, you can use ```NoResponse``` return value to tell typescript-rest that you don't want that it send any response to the client. Eg:
+
+```typescript
+import {Return} from "typescript-rest";
+
+@Path("noresponse")
+class TestNoResponse {
+  @GET
+  public test() {
+    return Return.NoResponse;
+  }
+}
+app.use("/noresponse", (req, res, next) => {
+  res.send("I am handling the response here, in other middleware");
+});
+
+```
 
 #### Asynchronous services
 
