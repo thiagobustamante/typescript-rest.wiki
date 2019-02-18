@@ -141,6 +141,21 @@ app.use("/noresponse", (req, res, next) => {
 
 ```
 
+or 
+
+```typescript
+import {Return} from "typescript-rest";
+
+@Path("noresponse")
+class TestNoResponse {
+  @GET
+  public test(@ContextResponse res: express.Response) {
+    res.send("I am handling the response here, don't do it automatically");
+    return Return.NoResponse;
+  }
+}
+```
+
 #### Asynchronous services
 
 The above section shows how the types returned are handled by the Server. However, most of the previous examples are working
