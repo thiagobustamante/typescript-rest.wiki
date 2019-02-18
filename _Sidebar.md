@@ -35,6 +35,7 @@
     - [Asynchronous services](./Service-Return#asynchronous-services)
     - [No Response](./Service-Return#no-response)
   - [@Security Decorator](./@Security-Decorator)
+  - [Express Middlewares](./Express-Middlewares)
   - [@PreProcessor Decorator](@PreProcessor-Decorator)
   - [Server Errors](./Server-Errors)
   - [IoC](./IoC)
