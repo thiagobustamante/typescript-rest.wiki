@@ -1,6 +1,6 @@
 ### Post Processors
 
-It is possible to add a function to run after the handler on an endpoint. It is similar to [PreProcessor](./PreProcessor-Decorator), but executed after the endpoint service.
+It is possible to add a function to run after the handler on an endpoint. It is similar to [PreProcessor](./@PreProcessor-Decorator), but executed after the endpoint service.
 
 ```typescript
 function logProcessor(req: express.Request): express.Request {
