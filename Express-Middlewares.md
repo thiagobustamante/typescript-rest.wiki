@@ -31,4 +31,11 @@ class TestService {
 }
 ```
 
+If you want to ignore next middlewares for all services, it is possible to configure it directly through ```Server``` class:
+
+```typescript
+Server.ignoreNextMiddlewares(true);
+``` 
+
+
 You can use the [Context](./Service-Context).next to call the next middlewares manually.
