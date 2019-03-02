@@ -41,8 +41,10 @@ We provide a [passport](https://github.com/jaredhanson/passport) authentication 
 Examples:
 
 ```typescript
-    Server.registerAuthenticator(new PassportAuthenticator(strategy);
+    Server.registerAuthenticator(new PassportAuthenticator(strategy));
 ```
+
+or 
 
 ```typescript
     const strategy = new Strategy(jwtConfig, (payload: JwtUserPayload, done: (a: null, b: JwtUser) => void) => {
@@ -60,6 +62,8 @@ Examples:
         }
     }));
 ```
+
+or
 
 ```typescript
     const strategy = new Strategy(jwtConfig, (payload: JwtUserPayload, done: (a: null, b: JwtUser) => void) => {
