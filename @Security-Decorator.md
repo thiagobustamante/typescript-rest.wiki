@@ -41,46 +41,52 @@ We provide a [passport](https://github.com/jaredhanson/passport) authentication 
 Examples:
 
 ```typescript
-    Server.registerAuthenticator(new PassportAuthenticator(strategy));
+Server.registerAuthenticator(new PassportAuthenticator(strategy));
 ```
 
 or 
 
 ```typescript
-    const strategy = new Strategy(jwtConfig, (payload: JwtUserPayload, done: (a: null, b: JwtUser) => void) => {
-        const user: JwtUser = {
-            roles: payload.auth.split(','),
-            username: payload.sub
-        };
-        done(null, user);
-    });
+const JWT_SECRET: string = 'some-jwt-secret';
 
-    Server.registerAuthenticator(new PassportAuthenticator(strategy, {
-        deserializeUser: (user: string) => JSON.parse(user),
-        serializeUser: (user: JwtUser) => {
-            return JSON.stringify(user);
-        }
-    }));
+const jwtConfig: StrategyOptions = {
+    jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
+    secretOrKey: Buffer.from(JWT_SECRET, 'base64'),
+};
+const strategy = new Strategy(jwtConfig, (payload: JwtUserPayload, done: (a: null, b: JwtUser) => void) => {
+    const user: JwtUser = {
+        roles: payload.auth.split(','),
+        username: payload.sub
+    };
+    done(null, user);
+});
+
+Server.registerAuthenticator(new PassportAuthenticator(strategy, {
+    deserializeUser: (user: string) => JSON.parse(user),
+    serializeUser: (user: JwtUser) => {
+        return JSON.stringify(user);
+    }
+}));
 ```
 
 or
 
 ```typescript
-    const strategy = new Strategy(jwtConfig, (payload: JwtUserPayload, done: (a: null, b: JwtUser) => void) => {
-        const user: JwtUser = {
-            roles: payload.auth.split(','),
-            username: payload.sub
-        };
-        done(null, user);
-    });
+const strategy = new Strategy(jwtConfig, (payload: JwtUserPayload, done: (a: null, b: JwtUser) => void) => {
+    const user: JwtUser = {
+        roles: payload.auth.split(','),
+        username: payload.sub
+    };
+    done(null, user);
+});
 
-    Server.registerAuthenticator(new PassportAuthenticator(strategy, {
-      authOptions: {
-        session: false,
-        failWithError: false
-      },
-      rolesKey: 'security.roles' // change the name of the property used to access the user role(s)
-    }));
+Server.registerAuthenticator(new PassportAuthenticator(strategy, {
+  authOptions: {
+    session: false,
+    failWithError: false
+  },
+  rolesKey: 'security.roles' // change the name of the property used to access the user role(s)
+}));
 ```
 
 If you don't want to use passport, it is possible to use other authentication service. Just 
