@@ -93,7 +93,7 @@ If you don't want to use passport, it is possible to use other authentication se
 implement the ```ServiceAuthenticator``` interface and register it with ```Server.registerAuthenticator``` method.
 
 
-## Multiple Authenticator
+## Multiple Authenticators
 
 Starting from version 2.2.0, it is possible to use multiple authenticators.
 
