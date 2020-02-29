@@ -1,36 +1,31 @@
-### IoC
+### Service Factory and IoC
 
-It is possible to delegate to [typescript-ioc](https://github.com/thiagobustamante/typescript-ioc) the instantiation of the service objects.
+It is possible to control how Typescript Rest will instantiate your services. It is useful, for example, to integrate it with an IoC Container.
 
-First, install typescript-ioc:
+For example, to use [typescript-ioc](https://github.com/thiagobustamante/typescript-ioc), you can install the IoC container and configure a serviceFactory to use the IoC Container. The module typescript-rest-ioc provides a factory for it.
 
-```sh
-npm install --save typescript-ioc
+
+```bash
+npm install typescript-rest --save
+npm install typescript-ioc --save
+npm install typescript-rest-ioc --save
 ```
 
-
-Then, you can configure it in two ways:
-
-  1. Create a file called ```rest.config``` and put it on the root of your project:
+Then, to configure Typescript rest to use your factory, you can add a rest.config file in the root of your project:
 
 ```json
 {
-   "useIoC": true
+  "serviceFactory": "typescript-rest-ioc"
 }
-
 ```
 
-or 
+Or call the method ```Server.registerServiceFactory``` directly in your code.
 
-  2. Programmatically. Ensure that you call ```Server.useIoC()``` in the beginning of your code, before any service declaration
+And now you can use Injections, Request scopes and all the features of the IoC Container. It is possible to use it with any other IoC Container, like [Inversify](http://inversify.io/).
 
+Example:
 
 ```typescript
-/* Ensure to call Server.useIoC() before your service declarations. 
-It only need to be called once */
-Server.useIoC();
-
-@AutoWired
 class HelloService {
   sayHello(name: string) {
     return "Hello " + name;
@@ -38,7 +33,6 @@ class HelloService {
 }
 
 @Path("/hello")
-@AutoWired
 class HelloRestService {
   @Inject
   private helloService: HelloService;
@@ -51,20 +45,22 @@ class HelloRestService {
 }
 ```
 
+To create you on factory, just extends the interface ServiceFactory:
 
-It is also possible to inform a custom serviceFactory to instantiate your services. To do this, 
-call ```Server.registerServiceFactory()``` instead of ```Server.useIoC()``` and provide your own ServiceFactory implementation.
-
-You can also use the ```serviceFactory``` property in rest.config file to configure it:
-
-
-```json
-{
-   "serviceFactory": "./myServiceFactory"
+```typescript
+export interface ServiceFactory {
+    /**
+     * Create a new service object. Called before each request handling.
+     */
+    create: (serviceClass: Function, context: ServiceContext) => any;
+    /**
+     * Return the type used to handle requests to the target service.
+     * By default, returns the serviceClass received, but you can use this
+     * to implement IoC integrations, once some frameworks like typescript-ioc or
+     * Inversify can override constructors for injectable types.
+     */
+    getTargetClass: (serviceClass: Function) => FunctionConstructor;
 }
 ```
 
-And export as default your serviceFactory class on ```./myServiceFactory.ts``` file.
-
-It could be used to allow the usage of other libraries, like [Inversify](http://inversify.io/).
 
