@@ -39,7 +39,7 @@
   - [@PreProcessor Decorator](@PreProcessor-Decorator)
   - [@PostProcessor Decorator](@PostProcessor-Decorator)
   - [Server Errors](./Server-Errors)
-  - [Service Factory and IoC](./Service-Factory-and-IoC
+  - [Service Factory and IoC](./Service-Factory-and-IoC)
   - [Inheritance and Abstract Services](./Inheritance-and-Abstract-Services)    
   - [Swagger Documentation](./Swagger)
 
