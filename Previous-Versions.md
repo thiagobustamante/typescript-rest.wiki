@@ -54,7 +54,7 @@ npm i --save typesctipt-rest-ioc
 
 Then edit the file ```rest.config``` in the root of your project to:
 
-```
+```typescript
 {
   "serviceFactory": "typesctipt-rest-ioc"
 }
@@ -62,11 +62,11 @@ Then edit the file ```rest.config``` in the root of your project to:
 
 Or, you can also call the method ```Server.registerServiceFactory```, like:
 
-```
+```typescript
 import IoCServiceFactory from 'typescript-rest-ioc';
 import { Server } from 'typescript-rest';
 
 Server.registerServiceFactory(IoCServiceFactory);
 ```
 
-If you don't use typescript-ioc, your code should work without any other change
+If you don't use ```typescript-ioc```, your code should work without any other change
