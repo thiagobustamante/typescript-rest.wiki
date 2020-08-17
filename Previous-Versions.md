@@ -41,3 +41,30 @@ class TestService {
 - Deprecated ```ForbidenError``` was removed in favor of ```ForbiddenError```.
 
 - The decorator ```@Preprocessor``` was renamed to ```@PreProcessor```.
+
+### From 2.X to 3.X
+
+- We removed the dependency with typescript-ioc library. So, the method ```Server.useIoC()``` was also removed. To integrate typescript-ioc and typescript-rest, you need to use a service factory that is available in the npm module [typesctipt-rest-ioc](https://www.npmjs.com/package/typescript-rest-ioc).
+
+So, you need to install the factory:
+
+```
+npm i --save typesctipt-rest-ioc
+```
+
+Then edit the file ```rest.config``` in the root of your project to:
+
+```
+{
+  "serviceFactory": "typesctipt-rest-ioc"
+}
+```
+
+Or, you can also call the method ```Server.registerServiceFactory```, like:
+
+```
+import IoCServiceFactory from 'typescript-rest-ioc';
+import { Server } from 'typescript-rest';
+
+Server.registerServiceFactory(IoCServiceFactory);
+```
