@@ -68,3 +68,5 @@ import { Server } from 'typescript-rest';
 
 Server.registerServiceFactory(IoCServiceFactory);
 ```
+
+If you don't use typescript-ioc, your code should work without any other change
