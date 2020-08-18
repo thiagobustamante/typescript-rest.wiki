@@ -45,7 +45,7 @@ class HelloRestService {
 }
 ```
 
-To create you on factory, just extends the interface ServiceFactory:
+To create your own factory, just extends the interface ServiceFactory:
 
 ```typescript
 export interface ServiceFactory {
